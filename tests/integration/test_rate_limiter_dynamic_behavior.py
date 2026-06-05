@@ -21,7 +21,7 @@ Requirements:
     - Running gateway (docker-compose with 3 replicas)
     - NGINX load balancer on port 8080
     - Redis available
-    - fast-test-server or fast-time-server registered
+    - fast-time-server or fast-time-server registered
 
 Usage:
     uv run pytest tests/integration/test_rate_limiter_dynamic_behavior.py -v --with-integration
@@ -153,7 +153,9 @@ def _send_tool_burst(server_id: str, tool_name: str, count: int) -> dict:
     base_headers = _fresh_headers()
 
     sid = initialize_mcp_session(
-        GATEWAY_URL, server_id, base_headers,
+        GATEWAY_URL,
+        server_id,
+        base_headers,
         client_name="rate-limiter-dynamic-test",
     )
     if sid is None:
@@ -162,10 +164,7 @@ def _send_tool_burst(server_id: str, tool_name: str, count: int) -> dict:
         # `0 == BURST_SIZE - BURST_SIZE` — both pass, so a total handshake
         # failure looks like a green test. Mirror the multi-tenant file's
         # pattern (PR #4635 R4) and surface a descriptive failure instead.
-        pytest.fail(
-            f"MCP session handshake failed for server {server_id!r} — "
-            f"see logger output for the failing step"
-        )
+        pytest.fail(f"MCP session handshake failed for server {server_id!r} — " f"see logger output for the failing step")
 
     headers = {
         **base_headers,
@@ -323,9 +322,7 @@ class TestRateLimiterRedisState:
         # back to:  assert reported_mode == "enforce"
         expected_framework_mode = "sequential"
         assert reported_mode == expected_framework_mode, (
-            f"After PUT mode=enforce, /admin/plugins should report "
-            f"{expected_framework_mode!r} (framework label, see issue #4709); "
-            f"got {reported_mode!r}"
+            f"After PUT mode=enforce, /admin/plugins should report " f"{expected_framework_mode!r} (framework label, see issue #4709); " f"got {reported_mode!r}"
         )
 
     def test_mode_reverts_in_admin_api_after_disable(self, server_and_tool):
