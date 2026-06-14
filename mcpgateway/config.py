@@ -3247,7 +3247,7 @@ Disallow: /
     # Tag validation limits (configurable via env) - Issue #5175
     validation_min_tag_length: int = Field(
         default=2,
-        description=("Minimum length for individual tags. Tags shorter than this will be rejected. " "Override with VALIDATION_MIN_TAG_LENGTH environment variable. Minimum: 1, Maximum: 10"),
+        description=("Minimum length for individual tags. Tags shorter than this will be rejected. Override with VALIDATION_MIN_TAG_LENGTH environment variable. Minimum: 1, Maximum: 10"),
         ge=1,
         le=10,
     )
